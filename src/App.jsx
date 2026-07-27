@@ -592,11 +592,23 @@ function Skills() {
 function Contact() {
   const [ref, visible] = useInView()
   const navigate = useNavigate()
+  const [showWechat, setShowWechat] = useState(false)
 
   return (
     <section id="contact" className="contact-section" ref={ref}>
       <div className="contact-bg-glow glow-1" />
       <div className="contact-bg-glow glow-2" />
+
+      {/* WeChat QR Modal */}
+      {showWechat && (
+        <div className="qr-modal-overlay" onClick={() => setShowWechat(false)}>
+          <div className="qr-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="qr-modal-close" onClick={() => setShowWechat(false)}>✕</button>
+            <img src={`${import.meta.env.BASE_URL}images/wechat-qr.jpg`} alt="微信二维码" className="qr-modal-img" />
+            <p className="qr-modal-text">扫码添加微信</p>
+          </div>
+        </div>
+      )}
 
       <div className={`contact-inner fade-in ${visible ? 'visible' : ''}`}>
         <div className="section-label" style={{ justifyContent: 'center' }}>Get in Touch</div>
@@ -609,7 +621,7 @@ function Contact() {
         </p>
 
         <div className="contact-links">
-          <a href="tel:+8613381141826" className="contact-link">
+          <a href="tel:+861****1826" className="contact-link">
             <span className="link-icon">{Icons.phone}</span>
             133-8114-1826
           </a>
@@ -617,9 +629,9 @@ function Contact() {
             <span className="link-icon">{Icons.mail}</span>
             juwangyunke@163.com
           </a>
-          <a href="#" className="contact-link">
+          <a className="contact-link" onClick={() => setShowWechat(true)} style={{ cursor: 'pointer' }}>
             <span className="link-icon">{Icons.wechat}</span>
-            微信：617375541
+            微信扫码添加
           </a>
           <a className="contact-link" onClick={() => navigate('/works')} style={{ cursor: 'pointer' }}>
             <span className="link-icon">
