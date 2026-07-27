@@ -258,7 +258,7 @@ function About() {
       <div className={`about-grid fade-in ${visible ? 'visible' : ''}`} style={{ transitionDelay: '0.15s' }}>
         <div className="about-image-wrapper">
           <div className="about-image">
-            <img src="/images/avatar.jpg" alt="王超" />
+            <img src={`${import.meta.env.BASE_URL}images/avatar.jpg`} alt="王超" />
           </div>
           <div className="about-image-accent" />
         </div>

@@ -1,14 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 
+const BASE = import.meta.env.BASE_URL
+
 const worksData = [
   {
     id: 1,
     title: 'Metoak智能驾驶视觉全栈解决方案',
     desc: 'Metoak品牌宣讲版方案，面向客户与合作伙伴的智能驾驶视觉全栈解决方案展示。',
     tags: ['Metoak', '视觉方案', '全栈方案'],
-    thumbnail: '/works/thumbs/metoak-solution.png',
-    file: '/works/pdf/metoak-solution.pdf',
+    thumbnail: `${BASE}works/thumbs/metoak-solution.png`,
+    file: `${BASE}works/pdf/metoak-solution.pdf`,
     year: '2025',
   },
   {
@@ -16,8 +18,8 @@ const worksData = [
     title: 'AEBS行业调研报告',
     desc: '自动紧急制动系统（AEBS）行业深度调研，覆盖市场格局、技术路线、法规标准及竞争分析。',
     tags: ['AEBS', '行业调研', '市场分析'],
-    thumbnail: '/works/thumbs/aebs-report.png',
-    file: '/works/pdf/aebs-report.pdf',
+    thumbnail: `${BASE}works/thumbs/aebs-report.png`,
+    file: `${BASE}works/pdf/aebs-report.pdf`,
     year: '2025',
   },
   {
@@ -25,8 +27,8 @@ const worksData = [
     title: '模型训练解决方案指南',
     desc: 'AI模型训练全流程解决方案，涵盖数据准备、训练策略、部署优化及最佳实践指南。',
     tags: ['模型训练', 'AI方案', '解决方案'],
-    thumbnail: '/works/thumbs/model-training.png',
-    file: '/works/pdf/model-training.pdf',
+    thumbnail: `${BASE}works/thumbs/model-training.png`,
+    file: `${BASE}works/pdf/model-training.pdf`,
     year: '2025',
   },
   {
@@ -34,8 +36,8 @@ const worksData = [
     title: '末端物流新范式：无人配送车车云一体化系统',
     desc: '无人配送车场景下的车云一体化系统方案，覆盖车辆改制、云端调度、运营闭环。',
     tags: ['无人配送', '车云一体', 'L4物流'],
-    thumbnail: '/works/thumbs/delivery-vehicle.png',
-    file: '/works/pdf/delivery-vehicle.pdf',
+    thumbnail: `${BASE}works/thumbs/delivery-vehicle.png`,
+    file: `${BASE}works/pdf/delivery-vehicle.pdf`,
     year: '2024',
   },
   {
@@ -43,8 +45,8 @@ const worksData = [
     title: '蘑菇车联解决方案·暨长城汽车专案',
     desc: '蘑菇车联智慧交通解决方案，含V2X、车路协同、自动驾驶及长城汽车合作专案。',
     tags: ['蘑菇车联', 'V2X', '智慧交通'],
-    thumbnail: '/works/thumbs/mogu-solution.png',
-    file: '/works/pdf/mogu-solution.pdf',
+    thumbnail: `${BASE}works/thumbs/mogu-solution.png`,
+    file: `${BASE}works/pdf/mogu-solution.pdf`,
     year: '2020',
   },
   {
@@ -52,8 +54,8 @@ const worksData = [
     title: '遇见元橡，发现精彩',
     desc: '元橡科技品牌宣传与产品亮点展示，面向潜在客户与合作伙伴。',
     tags: ['元橡科技', '品牌宣传', '产品亮点'],
-    thumbnail: '/works/thumbs/yuanxiang-intro.png',
-    file: '/works/pdf/yuanxiang-intro.pdf',
+    thumbnail: `${BASE}works/thumbs/yuanxiang-intro.png`,
+    file: `${BASE}works/pdf/yuanxiang-intro.pdf`,
     year: '2025',
   },
 ]
